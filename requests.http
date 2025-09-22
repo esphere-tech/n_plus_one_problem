@@ -1,0 +1,43 @@
+### Test N+1 Problem Demo API
+### This file contains HTTP requests to test the authors and posts endpoints
+
+# Variables
+@baseUrl = http://localhost:8080
+@apiVersion = /api/v1
+
+### Health Check (if you want to add one later)
+GET {{baseUrl}}{{apiVersion}}
+
+###
+
+### Get Authors and Posts (N+1 Problem Version)
+### This endpoint demonstrates the N+1 query problem
+### It fetches all authors first, then makes separate queries for each author's posts
+GET {{baseUrl}}{{apiVersion}}/posts
+Accept: application/json
+
+###
+
+### Get Authors and Posts (Optimized Version)
+### This endpoint uses a JOIN query to solve the N+1 problem
+### It fetches all data in a single query using LEFT JOIN
+GET {{baseUrl}}{{apiVersion}}/optimized/posts
+Accept: application/json
+
+###
+
+### Test with specific headers
+GET {{baseUrl}}{{apiVersion}}/posts
+Accept: application/json
+Content-Type: application/json
+User-Agent: VS Code REST Client
+
+###
+
+### Test optimized endpoint with headers
+GET {{baseUrl}}{{apiVersion}}/optimized/posts
+Accept: application/json
+Content-Type: application/json
+User-Agent: VS Code REST Client
+
+###
